@@ -11,8 +11,18 @@ AI 친구 에이전트 서비스 **하루친구**의 휴대폰 앱 실습용 템
 | `src/lib/api.ts` | 백엔드 API 호출과 답 스트리밍 읽기 |
 | `src/lib/session.tsx`, `src/lib/supabase.ts` | 앱을 켤 때 백엔드 설정을 읽고, 백엔드가 Supabase 로그인을 쓰면 익명 로그인 |
 | `eas.json` | EAS 클라우드 빌드 설정(`preview`: 바로 설치하는 Android APK, `production`: 스토어용) |
+| `src/app/camera.tsx`, `src/components/CaptureSheet.tsx` | 📷 로 일정표·메뉴판·영수증을 찍거나 골라 글자를 읽고 입력창에 넣음 |
+| `src/components/ReviewSheet.tsx`, `src/app/stamps.tsx` | 영수증 리뷰를 남기면 휴대폰에 리뷰 도장이 쌓이고, 내 도장 화면에서 봄 |
+| `src/lib/capture.ts`, `src/lib/stamps.ts`, `src/lib/demoChat.ts` | 번호 가리기, 도장 규칙, 체험 모드 답 (`npm test` 로 시험) |
 
-기억과 약속 화면, 알림 푸시, 구글 로그인은 들어 있지 않습니다. 직접 더해 보는 과제입니다.
+알림 푸시, 구글 로그인은 들어 있지 않습니다. 직접 더해 보는 과제입니다.
+
+## 실습 기록: 밥 친구 기능
+
+이 저장소에 사진 → 글자 → 대화 기능(일정표 약속, 메뉴 추천, 영수증 리뷰 도장)과 체험 모드를 더한 과정은 [docs/학습정리_밥친구.md](docs/학습정리_밥친구.md)에 화면과 함께 정리했습니다.
+
+- 체험 모드: `.env.local` 에 `EXPO_PUBLIC_DEMO_CHAT=on` 을 넣고 `npx expo start --clear` 로 켜면, 대화 답을 서버 AI 대신 앱이 정해 둔 문장으로 만듭니다. 백엔드 AI 키 없이도 흐름을 끝까지 눌러 볼 수 있습니다.
+- 시험: `npm test`
 
 ## 준비
 
@@ -66,7 +76,7 @@ npx eas-cli@latest build --profile preview --platform android
 
 ## 백엔드와 맞춰야 하는 것
 
-이 앱이 쓰는 백엔드 API: `GET /api/config`, `GET /api/me`, `GET·PUT /api/character`, `GET /api/messages`, `POST /api/chat`(한 줄에 이벤트 하나씩 오는 스트리밍). 백엔드 템플릿에서 이 API가 바뀌면 `src/lib/api.ts` 를 함께 고칩니다.
+이 앱이 쓰는 백엔드 API: `GET /api/config`, `GET /api/me`, `GET·PUT /api/character`, `GET /api/messages`, `POST /api/chat`(한 줄에 이벤트 하나씩 오는 스트리밍), `POST /api/ocr`(사진 글자 읽기, `/api/config` 의 `ocr_enabled` 가 켜져 있을 때만). 백엔드 템플릿에서 이 API가 바뀌면 `src/lib/api.ts` 를 함께 고칩니다.
 
 | 이 앱 | 확인한 백엔드 |
 | --- | --- |
